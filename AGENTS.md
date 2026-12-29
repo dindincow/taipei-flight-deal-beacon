@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Product architecture
+
+- Lovable Cloud/Supabase is authentication-only for this product; future application data belongs in AWS DynamoDB behind Lambdas, never in custom Supabase tables or browser data queries. This preserves the course's single source of truth.
+- React component filenames use PascalCase.tsx, while TanStack route filenames follow the router's path conventions. This keeps components easy to find without fighting file-based routing.
